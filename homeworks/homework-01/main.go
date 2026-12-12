@@ -8,9 +8,6 @@ import (
 
 // Решение пишите в этом файле.
 
-// EvalPostfix вычисляет выражение в постфиксной записи. Токены — целые
-// числа и операторы + - * /. Деление на ноль возвращает ошибку, а не
-// вызывает panic.
 func EvalPostfix(tokens []string) (int, error) {
 	stack := make([]int, 0, len(tokens))
 
@@ -53,6 +50,4 @@ func EvalPostfix(tokens []string) (int, error) {
 	return stack[0], nil
 }
 
-// main по заданию не нужен. Можно добавить сюда построчный ввод
-// выражений, чтобы работал `go run main.go`.
 func main() {}

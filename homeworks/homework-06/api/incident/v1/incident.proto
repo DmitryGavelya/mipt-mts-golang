@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package incident.v1;
+
+option go_package = "homework06/gen/incident/v1;incidentv1";
+
+service IncidentService {
+  rpc CreateIncident(CreateIncidentRequest) returns (Incident);
+  rpc GetIncident(GetIncidentRequest) returns (Incident);
+  rpc AssignIncident(AssignIncidentRequest) returns (Incident);
+  rpc ChangeStatus(ChangeStatusRequest) returns (Incident);
+}
+
+message CreateIncidentRequest {
+  string title = 1;
+  string service = 2;
+}
+
+message GetIncidentRequest {
+  string id = 1;
+}
+
+message AssignIncidentRequest {
+  string id = 1;
+  string user = 2;
+}
+
+message ChangeStatusRequest {
+  string id = 1;
+  string status = 2;
+}
+
+message Incident {
+  string id = 1;
+  string title = 2;
+  string service = 3;
+  string status = 4;
+  string assignee = 5;
+  uint64 version = 6;
+}
